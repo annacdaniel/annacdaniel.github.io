@@ -1,0 +1,5 @@
+# Coauthor websites, used to link names on the Publications page. Example:
+# "coauthor":
+#   - firstname: ["Ben", "B."]
+#     url: https://example.com
+{}

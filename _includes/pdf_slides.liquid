@@ -1,0 +1,143 @@
+{% comment %}
+  PDF slide-deck viewer.
+
+  Usage in any page or project:
+    {% include pdf_slides.liquid file="assets/pdf/slides/my-talk.pdf" title="My talk" %}
+
+  Parameters:
+    file   (required) path to the PDF inside the site, e.g. assets/pdf/slides/my-talk.pdf
+    title  (optional) caption shown above the slides and used for accessibility
+
+  Readers can click the arrows, use the left/right arrow keys, swipe on a phone,
+  go fullscreen, or download the original PDF. The PDF is rendered with PDF.js
+  (stored locally in assets/js/pdfjs), so it works the same in every browser.
+{% endcomment %}
+{% assign pdf_url = include.file | relative_url %}
+<figure class="pdf-slides" data-pdf="{{ pdf_url }}" data-pdfjs="{{ '/assets/js/pdfjs/' | relative_url }}" tabindex="0" aria-label="Slide deck: {{ include.title | default: 'slides' | escape }}">
+  {% if include.title %}<figcaption class="pdf-slides__title">{{ include.title }}</figcaption>{% endif %}
+  <div class="pdf-slides__stage">
+    <canvas class="pdf-slides__canvas" role="img" aria-label="Slide"></canvas>
+    <p class="pdf-slides__status">Loading slides…</p>
+    <button type="button" class="pdf-slides__nav pdf-slides__nav--prev" aria-label="Previous slide">&#8249;</button>
+    <button type="button" class="pdf-slides__nav pdf-slides__nav--next" aria-label="Next slide">&#8250;</button>
+  </div>
+  <div class="pdf-slides__bar">
+    <span class="pdf-slides__count" aria-live="polite">– / –</span>
+    <span class="pdf-slides__actions">
+      <button type="button" class="pdf-slides__btn pdf-slides__fs" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i> Fullscreen</button>
+      <a class="pdf-slides__btn" href="{{ pdf_url }}" target="_blank" rel="noopener" download><i class="fa-solid fa-download"></i> PDF</a>
+    </span>
+  </div>
+</figure>
+
+{% unless pdf_slides_assets_loaded %}
+  {% assign pdf_slides_assets_loaded = true %}
+  <style>
+    .pdf-slides { margin: 1.5rem 0; outline: none; }
+    .pdf-slides__title { font-weight: 600; margin-bottom: 0.5rem; color: var(--global-text-color); }
+    .pdf-slides__stage {
+      position: relative; background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color);
+      border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-slides__canvas { max-width: 100%; max-height: 100%; display: block; }
+    .pdf-slides__status { position: absolute; margin: 0; color: var(--global-text-color-light); }
+    .pdf-slides__nav {
+      position: absolute; top: 0; bottom: 0; width: 18%; border: 0; background: transparent; cursor: pointer;
+      font-size: 2.75rem; line-height: 1; color: var(--global-theme-color); opacity: 0; transition: opacity 0.2s;
+    }
+    .pdf-slides__nav--prev { left: 0; text-align: left; padding-left: 0.75rem; }
+    .pdf-slides__nav--next { right: 0; text-align: right; padding-right: 0.75rem; }
+    .pdf-slides__stage:hover .pdf-slides__nav, .pdf-slides__nav:focus-visible { opacity: 0.85; }
+    .pdf-slides__nav:disabled { visibility: hidden; }
+    @media (hover: none) { .pdf-slides__nav { opacity: 0.6; } }
+    .pdf-slides__bar { display: flex; justify-content: space-between; align-items: center; padding-top: 0.5rem; font-size: 0.9rem; }
+    .pdf-slides__count { color: var(--global-text-color-light); font-variant-numeric: tabular-nums; }
+    .pdf-slides__actions { display: flex; gap: 0.5rem; }
+    .pdf-slides__btn {
+      border: 1px solid var(--global-theme-color); color: var(--global-theme-color); background: transparent;
+      border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.85rem; cursor: pointer; text-decoration: none;
+    }
+    .pdf-slides__btn:hover { background: var(--global-theme-color); color: var(--global-hover-text-color); text-decoration: none; }
+    .pdf-slides:fullscreen { background: #000; display: flex; flex-direction: column; justify-content: center; padding: 1rem; margin: 0; }
+    .pdf-slides:fullscreen .pdf-slides__stage { flex: 1; aspect-ratio: auto; background: #000; border: 0; }
+    .pdf-slides:fullscreen .pdf-slides__title, .pdf-slides:fullscreen .pdf-slides__count { color: #fff; }
+  </style>
+  <script type="module">
+    const viewers = document.querySelectorAll(".pdf-slides");
+    if (viewers.length) {
+      const base = viewers[0].dataset.pdfjs;
+      const pdfjs = await import(base + "pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+
+      viewers.forEach(async (root) => {
+        const canvas = root.querySelector(".pdf-slides__canvas");
+        const status = root.querySelector(".pdf-slides__status");
+        const count = root.querySelector(".pdf-slides__count");
+        const prev = root.querySelector(".pdf-slides__nav--prev");
+        const next = root.querySelector(".pdf-slides__nav--next");
+        const stage = root.querySelector(".pdf-slides__stage");
+        let doc, page = 1, task = null, pending = null;
+
+        try {
+          doc = await pdfjs.getDocument({ url: root.dataset.pdf, standardFontDataUrl: base + "standard_fonts/" }).promise;
+        } catch (e) {
+          status.textContent = "Could not load the slides. Use the PDF button to download them.";
+          return;
+        }
+        status.remove();
+
+        // Match the stage's shape to the deck (e.g. 4:3 or 16:9).
+        const first = await doc.getPage(1);
+        const vp1 = first.getViewport({ scale: 1 });
+        stage.style.aspectRatio = `${vp1.width} / ${vp1.height}`;
+
+        async function render(n) {
+          if (task) { pending = n; return; }
+          page = n;
+          const p = await doc.getPage(n);
+          const vp = p.getViewport({ scale: 1 });
+          const scale = Math.min(stage.clientWidth / vp.width, stage.clientHeight / vp.height) || 1;
+          const dpr = window.devicePixelRatio || 1;
+          const view = p.getViewport({ scale: scale * dpr });
+          canvas.width = view.width;
+          canvas.height = view.height;
+          canvas.style.width = `${view.width / dpr}px`;
+          canvas.style.height = `${view.height / dpr}px`;
+          task = p.render({ canvasContext: canvas.getContext("2d"), viewport: view });
+          await task.promise.catch(() => {});
+          task = null;
+          count.textContent = `${n} / ${doc.numPages}`;
+          canvas.setAttribute("aria-label", `Slide ${n} of ${doc.numPages}`);
+          prev.disabled = n <= 1;
+          next.disabled = n >= doc.numPages;
+          if (pending !== null) { const q = pending; pending = null; render(q); }
+        }
+        const go = (d) => { const n = page + d; if (n >= 1 && n <= doc.numPages) render(n); };
+
+        prev.addEventListener("click", () => go(-1));
+        next.addEventListener("click", () => go(1));
+        root.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+          if (e.key === "ArrowRight" || e.key === " ") { go(1); e.preventDefault(); }
+        });
+        let x0 = null;
+        stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+          x0 = null;
+        });
+        const fs = root.querySelector(".pdf-slides__fs");
+        if (!root.requestFullscreen) fs.remove();
+        else fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()));
+        let t;
+        const rerender = () => { clearTimeout(t); t = setTimeout(() => render(page), 150); };
+        window.addEventListener("resize", rerender);
+        document.addEventListener("fullscreenchange", rerender);
+
+        render(1);
+      });
+    }
+  </script>
+{% endunless %}

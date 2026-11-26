@@ -1,0 +1,11 @@
+# Your social links. They appear (in this order) on the About page, the Contact page and in search.
+# Replace the placeholder values; comment out any line you don't want shown.
+# Full list of supported networks: https://github.com/george-gca/jekyll-socials
+email: anna@example.com # TODO: your email (it is protected from spam bots, see Contact page)
+linkedin_username: your-linkedin-handle # TODO: the part after linkedin.com/in/
+github_username: annacdaniel
+orcid_id: 0000-0000-0000-0000 # TODO: your ORCID iD, or delete this line
+# scholar_userid: XXXXXXXXXXXX # your Google Scholar ID (the "user=" part of your profile URL)
+# bluesky_url: https://bsky.app/profile/you.bsky.social
+cv_pdf: /assets/rendercv/rendercv_output/Anna_Surname_CV.pdf # same path as in _pages/cv.md
+rss_icon: true # links to the blog's RSS feed; comment out to hide

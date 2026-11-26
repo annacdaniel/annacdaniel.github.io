@@ -1,0 +1,76 @@
+# Your CV. It renders on the /cv/ page, and the "Render a CV" GitHub Action turns it into a PDF.
+# Everything below is PLACEHOLDER content: replace it with your own.
+# Format reference: https://docs.rendercv.com/user_guide/yaml_input_structure/cv/
+cv:
+  name: Anna Surname
+  location: City, Country
+  # email is left out on purpose: the CV page is not spam-protected. Your email is on the Contact page instead.
+
+  social_networks:
+    - network: LinkedIn
+      username: your-linkedin-handle
+    - network: GitHub
+      username: annacdaniel
+    - network: ORCID
+      username: 0000-0000-0000-0000
+
+  sections:
+    Education:
+      - institution: Your University
+        location: City, Country
+        area: Computational Biology
+        studyType: PhD
+        start_date: 2021
+        end_date: present
+        highlights:
+          - "Thesis: placeholder title on alternative polyadenylation in single cells"
+          - "Supervisor: Prof. Placeholder"
+
+      - institution: Your Previous University
+        location: City, Country
+        area: Biology / Bioinformatics
+        studyType: MSc
+        start_date: 2019
+        end_date: 2021
+        highlights:
+          - Placeholder highlight
+
+    Experience:
+      - company: Your Lab, Your Institute
+        position: Doctoral Researcher
+        location: City, Country
+        start_date: 2021
+        end_date: present
+        highlights:
+          - Placeholder achievement, e.g. built a pipeline used by the whole lab
+          - Placeholder achievement, e.g. analysed X single-cell datasets
+
+      - company: Placeholder Company or Lab
+        position: Research Intern
+        location: City, Country
+        start_date: 2020
+        end_date: 2020
+        highlights:
+          - Placeholder achievement
+
+    Awards:
+      - name: Placeholder Fellowship, Funding Body
+        date: 2022
+        summary: One line on what it was for.
+
+    Skills:
+      - name: Programming
+        icon: fa-solid fa-code
+        keywords: "Python, R, Bash, Snakemake / Nextflow, Git"
+      - name: Data analysis
+        icon: fa-solid fa-dna
+        keywords: "scRNA-seq (Scanpy, Seurat), RNA-seq, polyA site analysis, statistics, machine learning"
+      - name: Wet lab
+        icon: fa-solid fa-flask
+        keywords: "Placeholder: cell culture, RNA extraction, library prep"
+
+    Languages:
+      - name: English
+        summary: "Fluent"
+      - name: Placeholder
+        summary: "Native speaker"

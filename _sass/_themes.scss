@@ -1,0 +1,207 @@
+/*******************************************************************************
+ * Themes
+ ******************************************************************************/
+@use "variables" as v;
+
+:root {
+  color-scheme: light;
+  /* ---- Anna's palette ----------------------------------------------------
+     #99ccaa mint · #471323 wine · #9e7682 mauve · #ffebe7 blush · #467599 steel blue
+     A few shades are darkened slightly so text stays readable (WCAG AA, 4.5:1). */
+  --palette-mint: #99ccaa;
+  --palette-wine: #471323;
+  --palette-mauve: #9e7682;
+  --palette-blush: #ffebe7;
+  --palette-blue: #467599;
+
+  --global-bg-color: var(--palette-blush);
+  --global-code-bg-color: rgba(71, 19, 35, 0.06);
+  --global-text-color: var(--palette-wine);
+  --global-text-color-light: #7d5a65; /* mauve, darkened for contrast */
+  --global-theme-color: #3d6a8c; /* steel blue, darkened for contrast */
+  --global-hover-color: #3d6a8c;
+  --global-hover-text-color: #ffffff;
+  --global-footer-bg-color: var(--palette-wine);
+  --global-footer-text-color: var(--palette-blush);
+  --global-footer-link-color: var(--palette-mint);
+  --global-distill-app-color: #7d5a65;
+  --global-divider-color: rgba(71, 19, 35, 0.15);
+  --global-card-bg-color: #fff7f5;
+  --global-highlight-color: var(--palette-wine);
+  --global-back-to-top-bg-color: rgba(71, 19, 35, 0.5);
+  --global-back-to-top-text-color: var(--palette-blush);
+  --global-newsletter-bg-color: #fff7f5;
+  --global-newsletter-text-color: var(--palette-wine);
+
+  --global-tip-block: var(--palette-mint);
+  --global-tip-block-bg: #e3f2e8;
+  --global-tip-block-text: #1f4a2e;
+  --global-tip-block-title: #2f6b45;
+  --global-warning-block: #e7c000;
+  --global-warning-block-bg: #fff8d8;
+  --global-warning-block-text: #6b5900;
+  --global-warning-block-title: #b29400;
+  --global-danger-block: #c00;
+  --global-danger-block-bg: #ffe0e0;
+  --global-danger-block-text: #600;
+  --global-danger-block-title: #c00;
+
+  #light-toggle-system {
+    display: inline-block;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: v.$back-to-top-bottom;
+    right: v.$back-to-top-right;
+    height: v.$back-to-top-height;
+    width: v.$back-to-top-width;
+    z-index: v.$back-to-top-z-index;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: var(--palette-wine);
+  --global-code-bg-color: #2e0c17;
+  --global-text-color: var(--palette-blush);
+  --global-text-color-light: #c9a7b1; /* mauve, lightened for contrast */
+  --global-theme-color: var(--palette-mint);
+  --global-hover-color: var(--palette-mint);
+  --global-hover-text-color: var(--palette-wine);
+  --global-footer-bg-color: #2e0c17;
+  --global-footer-text-color: var(--palette-blush);
+  --global-footer-link-color: var(--palette-mint);
+  --global-distill-app-color: #c9a7b1;
+  --global-divider-color: rgba(255, 235, 231, 0.18);
+  --global-card-bg-color: #561a2c;
+  --global-highlight-color: var(--palette-mint);
+  --global-back-to-top-bg-color: rgba(255, 235, 231, 0.5);
+  --global-back-to-top-text-color: var(--palette-wine);
+  --global-newsletter-bg-color: #561a2c;
+  --global-newsletter-text-color: var(--palette-blush);
+
+  --global-tip-block: var(--palette-mint);
+  --global-tip-block-bg: #1f4a2e;
+  --global-tip-block-text: #d9f0e0;
+  --global-tip-block-title: #e3f2e8;
+  --global-warning-block: #e7c000;
+  --global-warning-block-bg: #6b5900;
+  --global-warning-block-text: #fff2af;
+  --global-warning-block-title: #fff8d8;
+  --global-danger-block: #c00;
+  --global-danger-block-bg: #600;
+  --global-danger-block-text: #ffb9b9;
+  --global-danger-block-title: #ffe0e0;
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: inline-block;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}
+
+html[data-theme-setting="light"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: inline-block;
+  }
+}
+
+.fa-half-sun-moon {
+  position: relative;
+  display: inline-block;
+
+  --fa-font: var(--fa-font-solid);
+  speak: none;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  width: 1em;
+  height: 1em;
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -0.5px;
+  bottom: -0.5px;
+  text-align: center;
+  line-height: 1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  font: var(--fa-font);
+}
+
+/* Left half: MOON */
+.fa-half-sun-moon::before {
+  content: "\f111";
+  color: var(--global-text-color);
+  clip-path: polygon(0 0, calc(50% - 0.5px) 0, calc(50% - 0.5px) 100%, 0 100%);
+}
+
+/* Right half: SUN */
+.fa-half-sun-moon::after {
+  content: "\f185";
+  color: var(--global-text-color);
+  clip-path: polygon(calc(50% + 0.5px) 0, 100% 0, 100% 100%, calc(50% + 0.5px) 100%);
+  right: -1.5px; /* slight overflow to avoid right-edge clipping */
+  transform: translateX(-1px); /* visually re-center the sun half */
+}
+
+#light-toggle:hover .fa-half-sun-moon::before {
+  color: var(--global-theme-color);
+}
+
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--global-theme-color);
+}
