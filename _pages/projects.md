@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Research projects, each with the slide deck I presented.
+description: Research, industry and coursework projects. Where I have slides, you can flick through them on each project page.
 nav: true
 nav_order: 2
-display_categories: [research, tools]
+display_categories: [research, coursework]
 horizontal: true
 ---
 

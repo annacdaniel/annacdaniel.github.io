@@ -2,7 +2,7 @@
 layout: page
 title: contact
 permalink: /contact/
-description: Questions about my work, collaborations or opportunities are very welcome.
+description: I am looking for a PhD position starting in 2027. Questions about my work, collaborations and opportunities are very welcome.
 nav: true
 nav_order: 5
 
@@ -17,7 +17,7 @@ formspree_id:
   <a class="contact-card" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener">
     <i class="fa-brands fa-linkedin fa-2x"></i>
     <span class="contact-card__label">LinkedIn</span>
-    <span class="contact-card__hint">The best way to reach me</span>
+    <span class="contact-card__hint">Connect with me</span>
   </a>
   <div class="contact-card">
     <i class="fa-solid fa-envelope fa-2x"></i>

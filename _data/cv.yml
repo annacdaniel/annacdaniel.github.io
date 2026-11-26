@@ -1,76 +1,129 @@
-# Your CV. It renders on the /cv/ page, and the "Render a CV" GitHub Action turns it into a PDF.
-# Everything below is PLACEHOLDER content: replace it with your own.
+# Your CV. It renders on the /cv/ page, and the "Render a CV" GitHub Action turns it into a PDF
+# (assets/rendercv/rendercv_output/Anna_Daniel_CV.pdf) every time you change this file.
 # Format reference: https://docs.rendercv.com/user_guide/yaml_input_structure/cv/
+# Note: references (referees' names, emails, phone numbers) are deliberately NOT included here,
+# because this page and the PDF are public.
 cv:
-  name: Anna Surname
-  location: City, Country
+  name: Anna Daniel
+  location: Bern, Switzerland
   # email is left out on purpose: the CV page is not spam-protected. Your email is on the Contact page instead.
 
   social_networks:
     - network: LinkedIn
-      username: your-linkedin-handle
+      username: anna-daniel-838371210
     - network: GitHub
       username: annacdaniel
-    - network: ORCID
-      username: 0000-0000-0000-0000
 
   sections:
-    Education:
-      - institution: Your University
-        location: City, Country
-        area: Computational Biology
-        studyType: PhD
-        start_date: 2021
-        end_date: present
-        highlights:
-          - "Thesis: placeholder title on alternative polyadenylation in single cells"
-          - "Supervisor: Prof. Placeholder"
-
-      - institution: Your Previous University
-        location: City, Country
-        area: Biology / Bioinformatics
-        studyType: MSc
-        start_date: 2019
-        end_date: 2021
-        highlights:
-          - Placeholder highlight
-
     Experience:
-      - company: Your Lab, Your Institute
-        position: Doctoral Researcher
-        location: City, Country
-        start_date: 2021
+      - company: AI for RNA Laboratory, University of Bern
+        position: Bioinformatics Intern
+        location: Bern, Switzerland
+        start_date: 2026-09
         end_date: present
         highlights:
-          - Placeholder achievement, e.g. built a pipeline used by the whole lab
-          - Placeholder achievement, e.g. analysed X single-cell datasets
+          - Analysing large-scale transcriptomic datasets for projects on how RNA regulation via alternative polyadenylation shapes disease, including melanoma and amyotrophic lateral sclerosis.
+          - Working with bulk and single-cell RNA sequencing, and CLIP-seq data.
 
-      - company: Placeholder Company or Lab
-        position: Research Intern
-        location: City, Country
-        start_date: 2020
-        end_date: 2020
+      - company: GSK, Human Genetics and Genomics (Oncology Genomics)
+        position: Industrial Placement Student
+        location: Stevenage, United Kingdom
+        start_date: 2023-09
+        end_date: 2024-09
         highlights:
-          - Placeholder achievement
+          - Analysed omics data (primarily transcriptomics) for hit prioritisation and predictive biomarker assessments using R, Python and Bash.
+          - Programmed a data pipeline to speed up oncology drug target assessments in an HPC environment.
+          - Re-analysed and used data from DepMap, TCGA and NCBI for drug target and biomarker assessments.
+          - Presented results to scientists from a variety of wet-lab and computational backgrounds.
+          - Co-led a Women's Leadership Initiative (WLI) book club and contributed to the data team.
+          - Received two Bronze Recognition Awards (oncology target assessment pipeline; WLI work) and an Industrial Cadets Award at Platinum Level, which included volunteering to review grants for eligibility for the Africa Open Lab.
 
-    Awards:
-      - name: Placeholder Fellowship, Funding Body
-        date: 2022
-        summary: One line on what it was for.
+      - company: Auckland University of Technology
+        position: Student Expedition Participant
+        location: Auckland, New Zealand
+        start_date: 2023-07
+        end_date: 2023-07
+        highlights:
+          - Studied soil chemistry and microbial communities in a team of four students.
+          - Designed chemical and biological experiments independently; performed RT-qPCR and soil physicochemical analyses; analysed data in R and Excel.
+          - Applied for and was awarded £5,650 in grants.
 
-    Skills:
-      - name: Programming
-        icon: fa-solid fa-code
-        keywords: "Python, R, Bash, Snakemake / Nextflow, Git"
-      - name: Data analysis
-        icon: fa-solid fa-dna
-        keywords: "scRNA-seq (Scanpy, Seurat), RNA-seq, polyA site analysis, statistics, machine learning"
-      - name: Wet lab
-        icon: fa-solid fa-flask
-        keywords: "Placeholder: cell culture, RNA extraction, library prep"
+    Education:
+      - institution: University of Cambridge
+        area: Genomic Medicine
+        degree: MRes
+        location: Cambridge, United Kingdom
+        start_date: 2025-10
+        end_date: 2026-09
+        highlights:
+          - "Research project (nine months, Dr Mathew Garnett's group, Wellcome Sanger Institute): Improving the sensitivity and specificity of combinatorial CRISPR screens."
+          - Built new analytical methods for barcoded combinatorial CRISPR screens in Python (DuckDB, Pandas, NumPy), wrote Nextflow pipelines, adapted existing methods using sparse matrices, benchmarked methods, and analysed and compared genetic interaction networks.
+          - Taught content in human genetics and genomics (including clinical rare disease variant interpretation with ACGS guidelines), statistics (R, machine learning, biostatistics) and bioinformatics.
+          - First place in the Cambridge University Biotechnology Society Biohackathon.
 
-    Languages:
-      - name: English
-        summary: "Fluent"
-      - name: Placeholder
-        summary: "Native speaker"
+      - institution: Durham University
+        area: Natural Sciences (Biology and Chemistry) with Placement
+        degree: BSc
+        location: Durham, United Kingdom
+        start_date: 2021-10
+        end_date: 2025-07
+        highlights:
+          - First class honours.
+          - "Relevant modules: Genomics, Literature Review, Cell Signalling, Biochemistry and Biotechnology."
+          - "Literature review: Treating cancer by combining DNA damage response inhibitors and targeted alpha therapy."
+
+      - institution: St Cyprian's School
+        area: IEB National Senior Certificate
+        location: Cape Town, South Africa
+        date: "2020"
+        highlights:
+          - 90% aggregate with 7 distinctions and 79% in AP Mathematics; IEB Commendable Achiever (top 5% nationally in 5 subjects).
+          - 1520 SAT (99th percentile).
+
+    Volunteer:
+      - company: Durham University AI and Data Science Society
+        position: Publicity Officer
+        location: Durham, United Kingdom
+        start_date: 2024-10
+        end_date: 2025-07
+        highlights:
+          - Coordinated, marketed and delivered events, including promotional material, social media, beginner Python workshops, speakers and logistics.
+
+      - company: Durham University International Students' Association
+        position: Vice President (2022–2023), Welfare Officer (2021–2022)
+        location: Durham, United Kingdom
+        start_date: 2021-10
+        end_date: 2023-07
+        highlights:
+          - Supported the President in representing 4,500 international students, including international freshers' week and a freshers' brochure.
+          - Planned welfare events and collated international student mental health resources.
+
+      - company: MSD & Lilly Health Equity Hackathon
+        position: Participant
+        location: London, United Kingdom
+        start_date: 2022-07
+        end_date: 2022-07
+        highlights:
+          - Developed, with four other students, a video communications campaign in the UK's ten most spoken languages, targeting the 7.1 million people in England with 'very poor' literacy.
+
+      - company: St Cyprian's School Current Affairs and Debating Clubs
+        position: Head of Debating, Current Affairs Club Team Captain
+        location: Cape Town, South Africa
+        start_date: 2019-01
+        end_date: 2020-12
+        highlights:
+          - Captained the team that won the South African Institute of International Affairs Current Affairs Quiz; won the inaugural SACEE Public Speaking Competition.
+
+    Technical Skills:
+      - label: Programming
+        details: Python, R, Unix/Linux, SQL, Git, Nextflow, Snakemake, HPC job scheduling (SLURM/LSF)
+      - label: Data analysis
+        details: Bulk RNA-seq (DESeq2, clusterProfiler), network analysis, GSEA
+      - label: Genomic medicine
+        details: Combinatorial CRISPR screen analysis (GRAPE), variant calling (bcftools, GATK), variant prioritisation, germline variant interpretation (ACGS guidelines)
+      - label: Languages
+        details: English (native), Afrikaans (fluent), French (intermediate)
+
+    Courses:
+      - bullet: "She Starts (2026): women's entrepreneurship weekend; pitched an oncology genomics start-up idea."
+      - bullet: "Codecademy: Analyze Data with R Skill Path (2024), Learn R (2024), Learn Advanced Python 3: Logging (2023), Learn Bash Scripting (2023), Regular Expressions (2023)."

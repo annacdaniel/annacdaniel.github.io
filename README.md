@@ -1,6 +1,6 @@
 # annacdaniel.github.io
 
-Personal website of Anna, built with [al-folio](https://github.com/alshedivat/al-folio) (Jekyll) and hosted on GitHub Pages.
+Personal website of Anna Daniel, built with [al-folio](https://github.com/alshedivat/al-folio) (Jekyll) and hosted on GitHub Pages.
 Every push to `main` rebuilds and publishes the site automatically (see `.github/workflows/deploy.yml`).
 
 ## Where to edit things

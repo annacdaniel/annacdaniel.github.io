@@ -5,15 +5,14 @@
 title: blank # the website title (if blank, full name will be used instead)
 first_name: Anna
 middle_name:
-last_name: Surname # TODO: your surname
-contact_note: >
-  LinkedIn is the best way to reach me. Email works too.
+last_name: Daniel
+contact_note: # optional short note shown under your social icons on the About page
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Computational biologist working on RNA biology, 3' UTRs and single-cell genomics.
+  Computational biologist working on RNA regulation, functional genomics and transcriptomics. Bioinformatics Intern at the University of Bern.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: computational biology, RNA biology, 3 prime UTR, single-cell, bioinformatics # add your own keywords or leave empty
+keywords: computational biology, bioinformatics, genomic medicine, RNA biology, alternative polyadenylation, CRISPR screens # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🧬 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
@@ -136,7 +135,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Notes # blog_name will be displayed in your blog page
-blog_description: writing on RNA biology, single-cell methods and research life
+blog_description: notes on computational biology, genomics and research life
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -331,7 +330,7 @@ jekyll-archives:
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
 
-display_tags: ["rna-biology", "meta"] # these tags will be displayed on the front page of your blog
+display_tags: ["meta"] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
@@ -339,7 +338,7 @@ display_categories: [] # these categories will be displayed on the front page of
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Surname]
+  last_name: [Daniel]
   first_name: [Anna, A.]
 
   style: apa

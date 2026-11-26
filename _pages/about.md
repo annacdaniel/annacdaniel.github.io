@@ -2,18 +2,18 @@
 layout: about
 title: about
 permalink: /
-subtitle: Computational biologist · RNA biology · single-cell genomics # TODO: e.g. PhD candidate at <a href='https://...'>Your Institute</a>
+subtitle: Computational biologist · Bioinformatics Intern, <a href='https://www.unibe.ch/'>University of Bern</a>
 
 profile:
   align: right
   image: prof_pic.jpg # TODO: replace assets/img/prof_pic.jpg with your photo (square works best)
   image_circular: true # crops the image to make it circular
   more_info: >
-    <p>Your Lab / Department</p>
-    <p>Your Institute</p>
-    <p>City, Country</p>
+    <p>AI for RNA Laboratory</p>
+    <p>University of Bern</p>
+    <p>Bern, Switzerland</p>
 
-selected_papers: true # lists papers marked selected={true} in _bibliography/papers.bib
+selected_papers: false # set to true once you add papers to _bibliography/papers.bib
 social: true # shows the icons from _data/socials.yml at the bottom of the page
 
 announcements:
@@ -27,10 +27,10 @@ latest_posts:
   limit: 3
 ---
 
-<!-- TODO: replace this placeholder bio with your own. -->
+Hi, I'm Anna, a computational biologist interested in how genetic and transcriptomic data can explain disease and point to new treatments.
 
-Hi, I'm Anna. I'm a computational biologist interested in how RNA is processed and regulated, and in particular in **3' untranslated regions (3' UTRs)**: how cells choose between alternative 3' ends, and what that choice does to where an mRNA goes, how stable it is and how much protein it makes.
+I'm currently a **Bioinformatics Intern in the AI for RNA Laboratory at the University of Bern**, where I analyse bulk and single-cell RNA-seq and CLIP-seq data to understand how RNA regulation through **alternative polyadenylation** shapes diseases including melanoma and ALS.
 
-Most of my work combines **single-cell and bulk sequencing data** with statistical modelling and custom software. I enjoy building tools that make messy biological data easier to explore, and explaining what they show to both computational and wet-lab colleagues.
+I recently completed an **MRes in Genomic Medicine at the University of Cambridge**. My research project, in Dr Mathew Garnett's group at the Wellcome Sanger Institute, focused on improving the sensitivity and specificity of **barcoded combinatorial CRISPR screens**: building new analysis methods in Python, writing Nextflow pipelines and comparing genetic interaction networks. Before that I studied Natural Sciences at Durham University (First class honours) and spent a year in the **Oncology Genomics team at GSK**, working on target discovery, prioritisation and biomarker identification.
 
-On this site you'll find my [CV](/cv/), short write-ups of my [projects](/projects/) (each with the slide deck I've presented), my [publications](/publications/), and occasional [blog posts](/blog/). The best way to get in touch is through the [contact page](/contact/).
+**I'm looking for a PhD position starting in 2027.** If you think my background could fit your group, I'd love to hear from you through the [contact page](/contact/).
