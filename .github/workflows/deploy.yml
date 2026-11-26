@@ -56,6 +56,11 @@ on:
       - "!docs/INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  # The "Render a CV" action commits the CV PDF with the built-in token, which does not
+  # trigger a push event, so redeploy whenever it finishes.
+  workflow_run:
+    workflows: ["Render a CV"]
+    types: [completed]
 
 permissions:
   contents: write
