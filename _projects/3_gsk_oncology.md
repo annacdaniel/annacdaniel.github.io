@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Oncology target assessment
-description: Industrial placement at GSK. A pipeline to speed up oncology drug target assessments, plus biomarker work.
+description: Industrial placement at GSK. 
 img: assets/img/project_gsk.jpg
 importance: 3
 category: research

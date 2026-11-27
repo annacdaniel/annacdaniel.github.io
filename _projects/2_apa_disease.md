@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Alternative polyadenylation in disease
-description: Current work in the AI for RNA Laboratory, University of Bern. How RNA regulation shapes melanoma and ALS.
+title: RNA metabolism in disease
+description: Current work in the AI for RNA Laboratory, University of Bern.
 img: assets/img/project_apa.jpg
 importance: 2
 category: research
@@ -11,7 +11,7 @@ category: research
 
 **The question.** Most genes can end their mRNA at more than one site, a process called alternative polyadenylation. The lab studies how this layer of RNA regulation shapes disease, including melanoma and amyotrophic lateral sclerosis (ALS).
 
-**What I do.** I analyse large-scale transcriptomic datasets for these projects, working with bulk and single-cell RNA sequencing and CLIP-seq data.
+**What I do.** I analyse large-scale transcriptomic datasets for these projects, working with bulk and single-cell RNA sequencing and CLIP-seq data. I've also started dabbling in some spatial transcriptomics!
 
 <!-- TODO: add more detail once you can share it. -->
 
