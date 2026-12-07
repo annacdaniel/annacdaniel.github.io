@@ -17,6 +17,7 @@ Every push to `main` rebuilds and publishes the site automatically (see `.github
 | News items on the About page | `_news/` |
 | Contact page (and optional Formspree form) | `_pages/contact.md` |
 | Colours (light and dark mode) | `_sass/_themes.scss` |
+| "Work in progress" banner (turn off with `wip_banner.enabled: false`) | `_config.yml`; banner is `_includes/wip_banner.liquid` |
 
 Search the repo for `TODO` and `Placeholder` to find everything that still needs your content.
 

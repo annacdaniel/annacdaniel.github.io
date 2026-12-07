@@ -1,0 +1,27 @@
+{% comment %}
+  Work-in-progress banner, shown at the top of every page under the navbar.
+  Turn it off by setting `wip_banner.enabled: false` in _config.yml
+  (or delete this file and the include line at the bottom of _includes/header.liquid).
+  Styles live here (not in _sass) so the whole feature is two small files.
+{% endcomment %}
+{% if site.wip_banner.enabled %}
+  <style>
+    .wip-banner {
+      background-color: rgba(107, 79, 160, 0.09);
+      border-bottom: 1px solid var(--global-divider-color);
+      color: var(--global-text-color);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      padding: 0.45rem 0;
+      text-align: center;
+    }
+    html[data-theme='dark'] .wip-banner {
+      background-color: rgba(195, 181, 230, 0.1);
+    }
+  </style>
+  <div class="wip-banner" role="note">
+    <div class="container">
+      {{- site.wip_banner.text | default: 'This site is a work in progress. Some sections are still being filled in.' -}}
+    </div>
+  </div>
+{% endif %}
