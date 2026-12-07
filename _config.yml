@@ -23,6 +23,12 @@ last_updated: false # set to true if you want to display last updated in the foo
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
 
+# Work-in-progress banner shown at the top of every page (see _includes/wip_banner.liquid).
+# Set enabled to false when the site is finished.
+wip_banner:
+  enabled: true
+  text: This site is a work in progress. Some sections are still being filled in.
+
 # -----------------------------------------------------------------------------
 # Theme
 # -----------------------------------------------------------------------------
